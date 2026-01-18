@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudesh | Software Engineer</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* COLORS */
+:root{
+  --primary:#6c63ff;
+  --dark:#111;
+  --light:#f9f9f9;
+  --gray:#777;
+  --transition:all 0.4s ease-in-out;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:var(--light);
+  color:var(--dark);
+  scroll-behavior:smooth;
+  transition: var(--transition);
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  z-index:1000;
+  transition: var(--transition);
+}
+
+nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+}
+
+nav h1{
+  color:var(--primary);
+  font-size:1.8rem;
+  transition: var(--transition);
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+nav ul a{
+  text-decoration:none;
+  color:var(--dark);
+  font-weight:500;
+  transition: var(--transition);
+}
+
+nav ul a:hover{
+  color:var(--primary);
+}
+
+#themeToggle{
+  border:none;
+  background:var(--primary);
+  color:#fff;
+  padding:8px 16px;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:1rem;
+  transition: var(--transition);
+}
+
+/* SECTIONS */
+section{
+  padding:120px 20px 60px 20px;
+  max-width:1100px;
+  margin:auto;
+  opacity:0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-in-out;
+}
+
+section.visible{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:50px;
+  flex-wrap:wrap;
+  position:relative;
+  padding-top:50px; /* space for fixed image */
+}
+
+/* Adjust hero text to leave space for fixed profile image */
+.hero-text{
+  max-width:700px;
+  margin-left:160px; /* add left margin to avoid overlap with image */
+}
+
+/* Profile Image on top-left */
+.hero-img{
+  position:fixed;
+  top:80px; /* below header */
+  left:20px;
+  width:120px; /* medium size */
+  height:120px;
+  border-radius:50%;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  animation: float 3s ease-in-out infinite;
+  z-index:999;
+}
+
+.hero-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* HERO TEXT */
+.hero-text h2{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.hero-text span{
+  color:var(--primary);
+}
+
+.hero-text h3{
+  font-size:1.5rem;
+  color:var(--gray);
+}
+
+.hero-text p{
+  margin:20px 0;
+  color:var(--gray);
+  line-height:1.6;
+}
+
+.btn{
+  padding:12px 28px;
+  background:var(--primary);
+  color:#fff;
+  border-radius:30px;
+  text-decoration:none;
+  display:inline-block;
+  margin:5px 10px 5px 0;
+  transition:var(--transition);
+}
+
+.btn:hover{
+  transform: translateY(-5px);
+  box-shadow:0 5px 20px rgba(108,99,255,0.4);
+}
+
+.btn-outline{
+  background:none;
+  border:2px solid var(--primary);
+  color:var(--primary);
+}
+
+.btn-outline:hover{
+  background:var(--primary);
+  color:#fff;
+}
+
+@keyframes float{
+  0%,100%{ transform: translateY(0);}
+  50%{ transform: translateY(-10px);}
+}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+
+.skill{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:var(--transition);
+}
+
+.skill:hover{
+  transform: translateY(-10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.skill i{
+  font-size:2.5rem;
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  margin-top:30px;
+}
+
+.project{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  transition:var(--transition);
+}
+
+.project:hover{
+  transform: translateY(-10px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.project img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.project-content{
+  padding:20px;
+}
+
+.project-content h3{
+  margin-bottom:10px;
+}
+
+.project-content p{
+  color:var(--gray);
+}
+
+/* CONTACT FORM */
+form{
+  max-width:500px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+input,textarea{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  transition:var(--transition);
+}
+
+input:focus,textarea:focus{
+  border-color:var(--primary);
+  outline:none;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  margin-top:50px;
+}
+
+/* DARK MODE */
+body.dark{
+  background:#111;
+  color:#fff;
+}
+
+body.dark header,
+body.dark .skill,
+body.dark .project{
+  background:#1c1c1c;
+  color:#fff;
+}
+
+body.dark nav ul a{
+  color:#fff;
+}
+
+body.dark nav ul a:hover{
+  color:var(--primary);
+}
+
+body.dark input, body.dark textarea{
+  background:#222;
+  color:#fff;
+  border:1px solid #444;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center;padding-top:200px;}
+  .hero-text{margin-left:0;} /* remove margin on mobile */
+  .hero-img{
+    position:relative;
+    top:0;
+    left:0;
+    margin:0 auto 20px;
+    width:150px;
+    height:150px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<h1>Fayad | Software Engineer</h1>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<button id="themeToggle">🌙</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-img">
+<img src="assets/fayad123.jpg.jpg" alt="Sudesh Profile Picture">
+</div>
+
+<div class="hero-text">
+<h2>Hi, I'm <span>Fayad Faizal</span></h2>
+<h3>Software Engineer</h3>
+<p>BEng (Hons) Software Engineering graduate passionate about web & mobile app development, UI/UX design, and creating impactful solutions.</p>
+<a href="assets/Sudesh_CV.pdf.pdf" class="btn" download>Download CV</a>
+<a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+</section>
+<section id="about">
+<h2>About Me</h2>
+<p>Hi, I’m Fayad, a passionate software engineer with a BEng (Hons) in Software Engineering. I specialize in developing user-friendly and efficient solutions, with experience in web and mobile development, UI/UX design, and software problem-solving. I enjoy creating projects that combine functionality with clean design and practical innovation. I’m always eager to learn new technologies and take on challenges that help me grow as a developer. Whether it’s building interactive web applications, designing intuitive user interfaces, or optimizing backend processes, I aim to deliver work that makes a real impact. Outside of coding, I enjoy exploring tech trends, experimenting with creative solutions, and continuously improving my skills to stay at the forefront of the software industry.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills-grid">
+<div class="skill"><i class="fab fa-html5"></i><p>HTML</p></div>
+<div class="skill"><i class="fab fa-css3-alt"></i><p>CSS</p></div>
+<div class="skill"><i class="fab fa-js"></i><p>JavaScript</p></div>
+<div class="skill"><i class="fab fa-flutter"></i><p>Flutter</p></div>
+<div class="skill"><i class="fab fa-figma"></i><p>Figma</p></div>
+<div class="skill"><i class="fab fa-github"></i><p>GitHub</p></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects-grid">
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74" alt="GymBuddy Chatbot">
+<div class="project-content">
+<h3>GymBuddy Chatbot</h3>
+<p>AI fitness chatbot with voice support.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Bus Reservation System">
+<div class="project-content">
+<h3>Bus Reservation System</h3>
+<p>Online bus booking platform.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<form id="contactForm">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+<button class="btn" type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Fayad | Software Engineer</p>
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+// EmailJS
+emailjs.init("YOUR_PUBLIC_KEY");
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  emailjs.sendForm("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",this)
+  .then(()=>{alert("Message sent successfully!"); this.reset();},
+  (err)=>{alert("Failed to send message"); console.error(err);});
+});
+
+// Dark Mode
+document.getElementById("themeToggle").onclick = () => {
+  document.body.classList.toggle("dark");
+};
+
+// Scroll Reveal Animation
+const sections = document.querySelectorAll("section");
+const reveal = () => {
+  const triggerBottom = window.innerHeight / 5 * 4;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom){
+      section.classList.add("visible");
+    }
+  });
+};
+window.addEventListener("scroll", reveal);
+reveal();
+</script>
+</body>
+</html>
